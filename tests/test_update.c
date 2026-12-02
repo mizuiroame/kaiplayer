@@ -9,10 +9,16 @@
 
 static void testPlaces(void)
 {
-    CHECK(updatePlaceOf("sdmc:/brewstore/apps/kairadio/KaiRadio.nro") == UPDATE_PLACE_BREWSTORE);
-    CHECK(updatePlaceOf("sdmc:/switch/kairadio/KaiRadio.nro") == UPDATE_PLACE_LOOSE);
-    CHECK(updatePlaceOf("sdmc:/switch/KaiRadio.nro") == UPDATE_PLACE_LOOSE);
-    CHECK(updatePlaceOf("sdmc:/games/KaiRadio.nro") == UPDATE_PLACE_LOOSE);  // Anywhere else on the card.
+    CHECK(updatePlaceOf("sdmc:/brewstore/apps/kaiplayer/KaiPlayer.nro") == UPDATE_PLACE_BREWSTORE);
+    CHECK(updatePlaceOf("sdmc:/switch/kaiplayer/KaiPlayer.nro") == UPDATE_PLACE_LOOSE);
+    CHECK(updatePlaceOf("sdmc:/switch/KaiPlayer.nro") == UPDATE_PLACE_LOOSE);
+    CHECK(updatePlaceOf("sdmc:/switch/kaiplayer-test/kaiplayer.nro") == UPDATE_PLACE_LOOSE);  // Its name in any case.
+    // Never another file: hbmenu, another app's, or one outside sdmc:/switch/.
+    CHECK(updatePlaceOf("sdmc:/hbmenu.nro") == UPDATE_PLACE_UNKNOWN);
+    CHECK(updatePlaceOf("sdmc:/switch/kaiplayer/hbmenu.nro") == UPDATE_PLACE_UNKNOWN);
+    CHECK(updatePlaceOf("sdmc:/switch/other.nro") == UPDATE_PLACE_UNKNOWN);
+    CHECK(updatePlaceOf("sdmc:/games/KaiPlayer.nro") == UPDATE_PLACE_UNKNOWN);
+    CHECK(updatePlaceOf("sdmc:/KaiPlayer.nro") == UPDATE_PLACE_UNKNOWN);
     CHECK(updatePlaceOf("") == UPDATE_PLACE_UNKNOWN && updatePlaceOf(NULL) == UPDATE_PLACE_UNKNOWN);
     CHECK(updatePlaceOf("romfs:/x.nro") == UPDATE_PLACE_UNKNOWN);   // Not a file it can replace.
     CHECK(updatePlaceOf("sdmc:/switch/KaiRadio") == UPDATE_PLACE_UNKNOWN);  // Not an .nro.
